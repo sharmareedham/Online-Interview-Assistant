@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
 app.add_middleware(
@@ -24,11 +24,19 @@ class AnswerRequest(BaseModel):
 
 @app.post("/generate-question")
 def get_question(request: QuestionRequest):
-    question = generate_question(request.domain, request.level)
+    try:
+        question = generate_question(request.domain, request.level)
+    except Exception as e:
+        print(e)
+        raise HTTPException(status_code=502, detail="Could not generate a question. Try again.")
     return {"question": question}
 
 
 @app.post("/evaluate-answer")
 def get_evaluation(request: AnswerRequest):
-    feedback = evaluate_answer(request.question, request.user_answer)
+    try:
+        feedback = evaluate_answer(request.question, request.user_answer)
+    except Exception as e:
+        print(e)
+        raise HTTPException(status_code=502, detail="Could not evaluate the answer. Try again.")
     return {"feedback": feedback}

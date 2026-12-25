@@ -1,13 +1,3 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMMiddleware
-app = FatAPI()
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 from ai_engine import generate_question, evaluate_answer
 
 domain = "Data Structures"
