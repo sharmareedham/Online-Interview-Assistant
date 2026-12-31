@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL;
 
 const styles = {
     page: { width: "100%", minHeight: "100vh", background: "#f4f7fc", padding: "40px 20px", fontFamily: "Arial", boxSizing: "border-box", textAlign: "center" },
